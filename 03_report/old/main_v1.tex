@@ -1,0 +1,109 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- Idioma y codificación ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}   % "Tabla" en vez de "Cuadro"
+
+% --- Márgenes y aspecto ---
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% --- Figuras, tablas, pseudocódigo ---
+\usepackage{graphicx}                  % \includegraphics
+\usepackage{booktabs}                  % tablas limpias (\toprule, \midrule...)
+\usepackage{subcaption}                % varias gráficas en una figura
+\usepackage[ruled,vlined,linesnumbered,spanish]{algorithm2e}  % pseudocódigo
+\usepackage{amsmath}
+
+% --- Enlaces (repositorio, referencias cruzadas) ---
+\usepackage[hidelinks]{hyperref}
+
+\title{Coordinación en una colonia de agentes recolectores:\\
+       estigmergia frente a Contract Net Protocol}
+\author{Violeta Manzano Hernández\\
+        \small Sistemas ... (SVRAI) --- Máster en ...}
+\date{Diciembre 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+% 4-6 frases: problema, qué comparas, cómo, resultado principal. Escríbelo AL FINAL.
+\end{abstract}
+
+\noindent\textbf{Repositorio:} \url{https://github.com/USUARIO/REPO}
+
+% ---------------------------------------------------------------
+\section{Introducción}
+% Qué problema estudias y por qué interesa.
+% Objetivo: comparar coordinación indirecta (feromonas) vs. explícita (Contract Net).
+% Pregunta de investigación: ¿en qué condiciones conviene cada una?
+
+% ---------------------------------------------------------------
+\section{Fundamentos}
+% Breve, citando los temas de la asignatura:
+% - Arquitecturas reactivas, BDI e híbridas
+% - Estigmergia
+% - Contract Net Protocol (manager, CFP, propuestas, adjudicación)
+% - A* para planificación de caminos
+
+% ---------------------------------------------------------------
+\section{Entorno de simulación}
+% Mesa, GridWorld 2D: nido, fuentes con cantidad limitada, obstáculos,
+% capa de feromona (evaporación + difusión). Incluye una figura del grid.
+
+% ---------------------------------------------------------------
+\section{Arquitectura de los agentes}
+% Ciclo percepción-decisión-acción común a los tres.
+\subsection{Baseline reactivo aleatorio}
+\subsection{Reactivo con feromonas}
+% Reglas con prioridad (tabla o lista).
+\subsection{Híbrido BDI con Contract Net}
+% Capa reactiva + capa BDI (creencias, deseos, intenciones).
+% Justifica por qué híbrido y no solo BDI.
+% Pseudocódigo del Contract Net:
+% \begin{algorithm}
+%   \caption{Contract Net lanzado al descubrir una fuente}
+%   ...
+% \end{algorithm}
+
+% ---------------------------------------------------------------
+\section{Diseño experimental}
+% Métricas: comida/paso, pasos hasta agotar fuentes, distancia media,
+% nº de mensajes, caída de rendimiento ante fallos.
+% Parámetros comunes (tamaño del grid, nº de semillas/repeticiones...).
+% E1 fijo, E2 dinámico, E3 fallos 25/50 %, E4 nº agentes y evaporación.
+
+% ---------------------------------------------------------------
+\section{Resultados}
+\subsection{E1: entorno fijo}
+\subsection{E2: entorno dinámico}
+\subsection{E3: tolerancia a fallos}
+\subsection{E4: escalabilidad y evaporación}
+% Ejemplo de figura:
+% \begin{figure}[ht]
+%   \centering
+%   \includegraphics[width=0.8\linewidth]{figuras/e1_comida_paso.png}
+%   \caption{Comida recogida por paso en E1 (media de N semillas).}
+%   \label{fig:e1}
+% \end{figure}
+
+% ---------------------------------------------------------------
+\section{Discusión}
+% Interpreta: cuándo gana cada mecanismo y por qué.
+% Coste en mensajes vs. beneficio. Limitaciones del estudio.
+
+% ---------------------------------------------------------------
+\section{Conclusiones y trabajo futuro}
+% Respuesta a la pregunta de investigación. Trabajo futuro: Q-learning, etc.
+
+% ---------------------------------------------------------------
+\begin{thebibliography}{9}
+% \bibitem{smith1980} R.~G. Smith. The Contract Net Protocol... \emph{IEEE Trans. Computers}, 1980.
+% \bibitem{wooldridge} M. Wooldridge. \emph{An Introduction to MultiAgent Systems}. Wiley, 2009.
+% \bibitem{mesa} E. ter Hoeven et al. Mesa 3: Agent-based modeling with Python in 2025. \emph{JOSS}, 2025.
+\end{thebibliography}
+
+\end{document}

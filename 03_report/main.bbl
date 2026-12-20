@@ -1,0 +1,46 @@
+\begin{thebibliography}{1}
+
+\bibitem{beekman2001}
+Madeleine Beekman, David J.~T. Sumpter, and Francis L.~W. Ratnieks.
+\newblock Phase transition between disordered and ordered foraging in
+  {Pharaoh's} ants.
+\newblock {\em Proceedings of the National Academy of Sciences},
+  98(17):9703--9706, 2001.
+
+\bibitem{brooks1991}
+Rodney~A. Brooks.
+\newblock Intelligence without representation.
+\newblock {\em Artificial Intelligence}, 47:139--159, 1991.
+
+\bibitem{goss1989}
+Simon Goss, Serge Aron, Jean-Louis Deneubourg, and Jacques~M. Pasteels.
+\newblock Self-organized shortcuts in the {Argentine} ant.
+\newblock {\em Naturwissenschaften}, 76(12):579--581, 1989.
+
+\bibitem{grasse1959}
+Pierre-Paul Grass{\'e}.
+\newblock La reconstruction du nid et les coordinations interindividuelles chez
+  \emph{Bellicositermes natalensis} et \emph{Cubitermes} sp. {La} th{\'e}orie
+  de la stigmergie.
+\newblock {\em Insectes Sociaux}, 6:41--80, 1959.
+
+\bibitem{kalra2006}
+Nidhi Kalra and Alcherio Martinoli.
+\newblock A comparative study of market-based and threshold-based task
+  allocation.
+\newblock In {\em Distributed Autonomous Robotic Systems 7 (DARS)}, pages
+  91--101. Springer, 2006.
+
+\bibitem{smith1980}
+Reid~G. Smith.
+\newblock The {Contract Net Protocol}: High-level communication and control in
+  a distributed problem solver.
+\newblock {\em IEEE Transactions on Computers}, C-29(12):1104--1113, 1980.
+
+\bibitem{mesa2025}
+Ewout ter Hoeven, Jan Kwakkel, Vincent Hess, Thomas Pike, Boyu Wang, {rht}, and
+  Jackie Kazil.
+\newblock Mesa 3: Agent-based modeling with {Python} in 2025.
+\newblock {\em Journal of Open Source Software}, 10(107):7668, 2025.
+
+\end{thebibliography}

@@ -1,0 +1,6 @@
+{
+"TUTORIAL_PATH": "00_tutorial",
+"SIMULATION_PATH": "01_simulation",
+"EXPERIMENTS_PATH": "02_experiments",
+"REPORT_PATH": "03_report"
+}

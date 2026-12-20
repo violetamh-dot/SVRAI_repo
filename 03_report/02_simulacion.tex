@@ -1,0 +1,68 @@
+\section{Entorno de simulación}
+
+El entorno se ha implementado en Python con Mesa~3~\cite{mesa2025}. La Figura~\ref{fig:entorno}a muestra un ejemplo y la Tabla~\ref{tab:parametros} resume los parámetros. Para el agente, el entorno es parcialmente observable, estocástico, secuencial y dinámico, ya que los demás lo modifican entre dos de sus turnos. En cada paso actúan todos en un orden sorteado y después se actualiza la feromona.
+
+\begin{figure}[ht]
+    \centering
+    \begin{minipage}[b]{0.52\linewidth}
+        \centering
+        \includegraphics[height=4.6cm]{figures/02_simulacion/entorno.png}
+        {\small (a)}
+    \end{minipage}\hfill
+    \begin{minipage}[b]{0.44\linewidth}
+        \centering
+        \includegraphics[height=4.6cm]{figures/02_simulacion/feromona_paso1500.png}
+        {\small (b)}
+    \end{minipage}
+    \caption{(a) Mapa inicial del entorno. (b) Distribución de feromonas y agentes tras 1500 pasos.}
+    \label{fig:entorno}
+\end{figure}
+
+\begin{table}[ht]
+    \centering
+    \begin{tabular}{l c | l c}
+        \hline
+        \textbf{Parámetro} & \textbf{Valor} & \textbf{Parámetro} & \textbf{Valor} \\
+        \hline
+        Agentes & 30 & Evaporación ($\rho$) & 0.05 \\
+        Fuentes & 4 de $3\times3$ & Difusión ($\delta$) & 0.1 \\
+        Unidades por casilla & 10 & Feromona depositada & 1.0 \\
+        Distancia mínima nido-fuente & 12 & Umbral de percepción & 0.01 \\
+        Densidad de obstáculos & 0.05 & Probabilidad de seguir el rastro & 0.8 \\
+        Máximo de contratados por CFP & 5 & Plazo manager / espera contractor & 2 / 5 pasos \\
+        \hline
+    \end{tabular}
+    \caption{Parámetros comunes a todos los experimentos.}
+    \label{tab:parametros}
+\end{table}
+
+\subsection{Dinámica de la feromona} 
+
+La dinámica combina dos procesos, como en el modelo clásico de hormigas de NetLogo~\cite{wilensky1997}. La evaporación se modela como un decaimiento exponencial, en el que cada casilla pierde en cada paso una fracción fija $\rho$ de su feromona. La difusión es la versión discreta de la ecuación de difusión en la que cada casilla se aproxima, con tasa $\delta$, a la media de sus ocho vecinas $V(c)$. Al aplicar ambos procesos, la feromona $F$ de la casilla $c$ evoluciona según
+
+\begin{equation}
+  F_{t+1}(c) = (1-\rho)\left[(1-\delta)\,F_t(c) + \frac{\delta}{8}\sum_{c'\in V(c)} F_t(c')\right].
+  \label{eq:feromona}
+\end{equation}
+
+La difusión determina la extensión del rastro, mientras que la evaporación regula cuánto tiempo permanece la información en el entorno (ver Figura~\ref{fig:feromona_vs_tiempo}). La Figura~\ref{fig:feromonas} muestra la evolución de la feromona en el entorno y su acumulación total a lo largo del tiempo. La feromona se concentra en los recorridos entre el nido y las fuentes, pero también se extiende por el resto del mapa, lo que permite a los agentes explorar nuevas rutas.
+
+\begin{figure}[ht]
+    \centering
+    \begin{minipage}{0.9\linewidth}
+        \centering
+        \includegraphics[width=\linewidth,height=4.6cm,keepaspectratio]{figures/02_simulacion/feromonas.png}
+        {\small (a)}
+    \end{minipage}
+    \vspace{0.3cm}
+    \begin{minipage}{0.5\linewidth}
+        \centering
+        \includegraphics[width=\linewidth,height=4.6cm,keepaspectratio]{figures/02_simulacion/feromona_vs_tiempo.png}
+        {\small (b)}
+    \end{minipage}
+
+    \caption{(a) Evolución de un depósito de 10 unidades de feromona en una casilla, sin agentes ($\rho=0{,}05$, $\delta=0{,}1$). La difusión ensancha la mancha y la evaporación la debilita. (b) Feromona total, que se reduce a la mitad en unos 14 pasos.}
+    \label{fig:feromona}
+\end{figure}
+
+Es importante destacar que la feromona no señala la ruta que deben seguir los agentes, sino la ubicación de los recursos. La Figura~\ref{fig:entorno}b muestra su distribución tras 1500 pasos, donde se observa que los agentes han localizado las cuatro fuentes y han depositado feromona en los recorridos de ida y vuelta. Aunque los rastros no siguen trayectorias rectas, esto no implica un mayor coste en pasos, ya que el desplazamiento diagonal tiene el mismo coste que el horizontal o vertical. Por tanto, existen múltiples rutas mínimas y no se produce una presión hacia el camino más corto, como ocurre en las colonias de hormigas reales~\cite{goss1989}.

@@ -1,0 +1,112 @@
+\section{Resultados y discusión}
+
+\begin{table}[ht]
+  \centering
+  \vspace{4pt}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{lcccccc}
+    \toprule
+    & \multicolumn{3}{c}{E1: entorno fijo} & \multicolumn{3}{c}{E2: entorno dinámico} \\
+    \cmidrule(lr){2-4} \cmidrule(lr){5-7}
+    Métrica & Aleatorio & Feromonas & BDI & Aleatorio & Feromonas & BDI \\
+    \midrule
+    Comida recogida       & $358{,}9 \pm 0{,}3$ & $354{,}2 \pm 3{,}1$ & $355{,}1 \pm 2{,}7$ & $161 \pm 13$ & $699 \pm 56$ & $935 \pm 96$ \\
+    Pasos hasta agotar    & 26\,712 & 2286 & 1281 & -- & -- & -- \\
+    $T_{50}$ (pasos)      & 6878 & 817 & 555 & -- & 861 & 576 \\
+    Comida por 100 mov.   & 0,05 & 0,53 & 1,02 & 0,11 & 0,47 & 0,63 \\
+    Mensajes              & 0 & 0 & 314 & 0 & 0 & 1985 \\
+    Mensajes por unidad   & 0 & 0 & 0,88 & 0 & 0 & 2,13 \\
+    \bottomrule
+  \end{tabular}
+    \caption{Resultados de E1 (hasta agotar el mapa) y E2 (5000 pasos). Medias de 100 mapas; en la comida recogida se indica también la desviación típica.}
+  \label{tab:e1e2}
+\end{table}
+
+\begin{figure}[ht]
+  \centering
+  \begin{minipage}[b]{0.5\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/05_resultados/exp1_comida_vs_paso.png}\\ {\small (a) E1}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.5\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/05_resultados/exp2_comida_vs_paso.png}\\ {\small (b) E2}
+  \end{minipage}
+  \caption{Comida recogida acumulada (media de 100 mapas $\pm$ una desviación típica). La línea horizontal marca las 360 unidades iniciales y las verticales, los cambios de fuente.}
+  \label{fig:e1e2}
+\end{figure}
+
+\subsection{Experimento 1}
+Los tres agentes acaban vaciando el mapa en todas las simulaciones, así que lo que los distingue es el tiempo que tardan (Tabla~\ref{tab:e1e2}, Figura~\ref{fig:e1e2}a). La mayor diferencia aparece entre no coordinarse y hacerlo de cualquier forma, ya que el agente aleatorio necesita más de diez veces más pasos que los otros dos. Entre los dos mecanismos de coordinación, el BDI tarda aproximadamente la mitad que las feromonas y recoge el doble de comida por cada movimiento, aunque parte de esa ventaja no se debe a los mensajes, sino a que recuerda su fuente, planifica con A* y ve la comida de las casillas contiguas.
+
+La ventaja del BDI no aparece al principio ya que se observa que durante los primeros pasos, ambos recogen prácticamente lo mismo, porque las primeras fuentes se encuentran por azar y, una vez encontradas, un rastro de feromona atrae agentes tan bien como un mensaje. La diferencia crece después, sobre todo en la segunda mitad de la comida. En una simulación individual (Figura~\ref{fig:semilla0}) se ve la causa, que la media oculta. La curva de feromonas avanza a saltos, con mesetas en las que una fuente se ha agotado y todavía no se ha encontrado la siguiente. El rastro ayuda a explotar una fuente conocida, pero no a descubrir otras, e incluso retiene agentes junto a fuentes vacías. El BDI acusa menos estos cambios porque su límite de contratados deja siempre agentes explorando.
+
+La coordinación del BDI tiene un coste en mensajes que se concentra en el momento en que se descubre una fuente. Su curva de mensajes sube en cuatro escalones, uno por fuente, sin ningún mensaje entre ellos, y cada escalón coincide con el intervalo calculado en el diseño. Comunicarse es, por tanto, un coste fijo por fuente, que se compensa con la comida que contiene. En este entorno sale muy barato por unidad recogida, pero con fuentes más pequeñas el mismo protocolo resultaría proporcionalmente más caro.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.78\linewidth]{figures/05_resultados/BDI_agent.png}
+  \caption{Una única simulación (semilla 0, máximo de 1500 pasos). Izquierda: comida acumulada. Derecha: mensajes acumulados del BDI.}
+  \label{fig:semilla0}
+\end{figure}
+
+\subsection{Experimento 2}
+
+En el entorno dinámico se mantiene el orden del entorno fijo, con el BDI por delante de las feromonas y ambos muy por encima del aleatorio (Figura~\ref{fig:e1e2}b). Al aleatorio los cambios apenas le afectan, porque no guarda información que pueda quedarse anticuada, mientras que los otros dos pierden eficiencia cuando una fuente desaparece y lo que sabían deja de ser cierto. Con el tiempo, las curvas de feromonas y BDI se aplanan y la distancia entre ellas deja de crecer. La causa es que cada cambio sustituye una fuente activa, pero no repone las agotadas, de modo que acaba quedando casi siempre una sola fuente con comida y los agentes pasan la mayor parte del tiempo buscándola al azar, algo que ningún mecanismo de coordinación acelera. El BDI se ve además limitado por su máximo de cinco contratados, que deja a la mayoría de la colonia explorando cuando solo hay una fuente, y por la necesidad de negociar de nuevo cada fuente, que dispara el número de mensajes por unidad recogida. La comunicación explícita sigue ganando, pero con menos margen y a un coste mayor.
+
+\subsection{Experimento 3}
+
+\begin{table}[ht]
+  \centering
+  \small
+  \vspace{4pt}
+  \begin{tabular}{llcccc}
+    \toprule
+    Agente & Eliminados & Pasos hasta agotar & $\Delta$ & $T_{50}$ & Mensajes \\
+    \midrule
+    Feromonas & 0\,\%  & $2265 \pm 436$  & --      & 783  & 0 \\
+    Feromonas & 25\,\% & $2847 \pm 800$  & +26\,\% & 955  & 0 \\
+    Feromonas & 50\,\% & $3758 \pm 1067$ & +66\,\% & 1186 & 0 \\
+    \midrule
+    BDI & 0\,\%  & $1263 \pm 317$  & --      & 561  & 314 \\
+    BDI & 25\,\% & $1449 \pm 324$  & +15\,\% & 617  & 288 \\
+    BDI & 50\,\% & $1884 \pm 389$  & +49\,\% & 751  & 267 \\
+    \bottomrule
+  \end{tabular}
+    \caption{E3. Efecto de la eliminación de agentes en el paso 300. Medias de 100 mapas por nivel. Los valores de pasos se expresan como media $\pm$ desviación típica. $\Delta$ representa el incremento porcentual respecto al escenario sin fallos.}
+  \label{tab:e3}
+\end{table}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.6\linewidth]{figures/05_resultados/exp3_comida_vs_paso_tipo_fallo.png}
+  \caption{Comida recogida acumulada por tipo de agente y fracción eliminada (media de 100 mapas $\pm$ una desviación típica). La línea vertical marca el fallo. (experimento 3)}
+  \label{fig:e3}
+\end{figure}
+
+
+Ninguna de las colonias deja de completar la recolección, incluso tras perder la mitad de sus agentes (Tabla~\ref{tab:e3}, Figura~\ref{fig:e3}). El tiempo necesario aumenta, pero en menor proporción que la reducción de la población, lo que sugiere que parte de los agentes realiza tareas redundantes, como explorar zonas ya visitadas o acudir a fuentes atendidas. Esta redundancia, que en un entorno fijo supone un desperdicio, permite compensar parcialmente las pérdidas. Además, los resultados del escenario sin fallos son similares a los del Experimento~1, lo que respalda la consistencia de las mediciones.
+
+La coordinación mediante feromonas se ve más afectada por la pérdida de agentes que el BDI. Al disminuir el número de agentes, se reduce el refuerzo de los rastros, mientras que la evaporación continúa al mismo ritmo, provocando que las señales se debiliten y desaparezcan antes. En cambio, en el BDI cada agente conserva en su memoria la fuente que tiene asignada, por lo que la pérdida de un compañero no elimina la información de los demás. No obstante, este experimento no evalúa la posible pérdida del agente que actúa como coordinador en Contract Net, ya que su función dura únicamente dos pasos y no coincidió con ningún fallo en las simulaciones.
+
+\subsection{Experimento 4}
+
+\begin{figure}[ht]
+  \centering
+  % (a) experiments.ipynb, celda de analisis_agentes(tabla_exp4_a, "pasos_medios", "n_agentes", ...)
+  \begin{minipage}[b]{0.5\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/05_resultados/exp4_pasos_vs_agentes.png}\\ {\small (a) Número de agentes}
+  \end{minipage}\hfill
+  % (b) experiments.ipynb, celda de analisis_agentes(tabla_exp4_b, "pasos_medios", "evaporacion", ...)
+  \begin{minipage}[b]{0.5\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/05_resultados/exp4_pasos_vs_evaporacion.png}\\ {\small (b) Tasa de evaporación}
+  \end{minipage}
+  \caption{Pasos medios hasta agotar el mapa según el número de agentes (100 mapas) y según la tasa de evaporación de la feromona (100 mapas). (experimento 4)}
+  \label{fig:e4}
+\end{figure}
+
+Al aumentar el número de agentes, ambos mecanismos reducen el tiempo de recolección, aunque su escalabilidad es diferente (Figura~\ref{fig:e4}a). El BDI es más rápido con colonias pequeñas, pero se estanca a partir de unos cien agentes debido al límite de cinco contratados por fuente y al aumento del coste de comunicación. Las feromonas, en cambio, siguen mejorando al crecer la colonia, ya que no limitan el número de agentes que pueden seguir un rastro. Por ello, con varios cientos de agentes superan al BDI tanto en rapidez como en eficiencia por movimiento.
+
+La tasa de evaporación también influye en el rendimiento de las feromonas (Figura~\ref{fig:e4}b). El mejor resultado se obtiene con un valor intermedio: una evaporación baja mantiene rastros hacia fuentes agotadas, mientras que una demasiado alta los elimina antes de que los agentes completen el viaje de ida y vuelta. Ambos extremos dificultan la transición entre fuentes y empeoran especialmente la fase final de la recolección.

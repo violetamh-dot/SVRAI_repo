@@ -1,0 +1,17 @@
+[project]
+name = "SVRAI_utils"
+version = "0.1.0"
+description = "Utility functions for SVRAI project"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy",
+    "matplotlib",
+]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["SVRAI_utils*"]

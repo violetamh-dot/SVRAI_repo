@@ -1,0 +1,24 @@
+\section{Diseño experimental}
+
+\subsection{Métricas}
+El rendimiento de los agentes se evalúa mediante las siguientes métricas:
+
+\begin{itemize}
+    \item \textbf{\textit{Rapidez}:} se cuantifica mediante el número de pasos necesarios para agotar los recursos del entorno y para recolectar la mitad de la cantidad inicial de alimento ($T_{50}$).
+
+    \item \textbf{\textit{Eficiencia energética}:} se mide como el número de unidades de alimento recogidas por cada 100 movimientos.
+
+    \item \textbf{\textit{Coste de comunicación}:} se determina a partir del número total de mensajes enviados.
+
+    \item \textbf{\textit{Tolerancia a fallos}:} se evalúa mediante el incremento en el número de pasos respecto al escenario sin fallos.
+\end{itemize}
+
+\subsection{Experimentos.} Se usan los parámetros de la Tabla~\ref{tab:parametros}. Con la misma semilla, todos los tipos de agente parten del mismo mapa.
+\begin{itemize}
+  \item \textbf{E1, entorno fijo.} Los tres agentes hasta agotar la comida, con 100 mapas.
+  \item \textbf{E2, entorno dinámico.} Cada 200 pasos desaparece una fuente que aún tiene comida y aparece otra llena en otro lugar, sin avisar a los agentes. Dura 5000 pasos, con 100 mapas.
+  \item \textbf{E3, fallos.} En el paso 300 se elimina al azar el 0, el 25 o el 50\,\% de los agentes. Se comparan feromonas y BDI con 100 mapas por nivel. No se usa la eficiencia energética, porque al eliminar un agente se pierde el registro de sus movimientos.
+  \item \textbf{E4, escala y evaporación.} Se varía el número de agentes (10, 30, 60, 100, 300 y 500) con feromonas y BDI y, aparte, la tasa de evaporación (0,01, 0,05 y 0,2) con feromonas.
+\end{itemize}
+
+La cantidad total de alimento recolectado únicamente se utiliza como métrica en el experimento E2, cuya duración está fijada de antemano. En el resto de los experimentos, esta medida no permite distinguir el rendimiento de las estrategias, ya que la simulación finaliza cuando se recoge la última unidad de alimento disponible. Por tanto, cualquier diferencia respecto a las 360 unidades iniciales corresponde a los recursos que todavía se encuentran en tránsito hacia el nido en el momento de finalizar la simulación, y no a alimento que permanezca sin recolectar.

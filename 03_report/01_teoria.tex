@@ -1,0 +1,31 @@
+\section{Fundamento teórico}
+
+Un sistema multiagente está formado por entidades autónomas que perciben y actúan sobre un entorno compartido. Su rendimiento depende tanto de las decisiones individuales como de los mecanismos de coordinación empleados.
+
+\subsection{Arquitecturas de agente}
+
+Las arquitecturas \textbf{reactivas} responden directamente a los estímulos mediante reglas, por lo que son rápidas, pero tienen poca capacidad de planificación. Las \textbf{deliberativas} mantienen una representación del entorno para planificar, como el modelo \textbf{BDI} (\textit{Belief-Desire-Intention}), basado en creencias, deseos e intenciones. Las arquitecturas \textbf{híbridas} combinan ambos enfoques, integrando respuestas inmediatas y planificación a largo plazo.
+
+\subsection{Coordinación indirecta: estigmergia}
+
+La \textbf{estigmergia} coordina agentes mediante señales depositadas en el entorno, sin comunicación directa. Un ejemplo son las feromonas, que permiten a las hormigas localizar y seguir rutas hacia fuentes de alimento. Su evaporación elimina información antigua y debe equilibrarse para evitar tanto rastros obsoletos como señales demasiado débiles.
+
+\subsection{Coordinación explícita: Contract Net}
+
+\textbf{Contract Net}~\cite{smith1980} es un protocolo de negociación en el que un agente (\textit{manager}) anuncia una tarea mediante una solicitud de propuestas (CFP). Los demás (\textit{contractors}) ofrecen sus servicios o rechazan la tarea, y el primero selecciona las propuestas más adecuadas. Permite distribuir tareas e intercambiar información directamente, aunque implica un coste de comunicación y puede transmitir información desactualizada.
+
+\subsection{Planificación de caminos: A*}
+
+A* encuentra rutas de coste mínimo evitando obstáculos. Para priorizar las posiciones por explorar utiliza:
+
+\begin{equation}
+  f(n) = g(n) + h(n),
+\end{equation}
+
+donde $g(n)$ es el coste acumulado y $h(n)$ estima el coste restante. Si la heurística no sobreestima dicho coste, el algoritmo garantiza una ruta óptima. En una rejilla con movimientos a las ocho casillas vecinas, puede utilizarse la distancia de Chebyshev:
+
+\begin{equation}
+  h(n) = \max\left(|x_n-x_d|,\;|y_n-y_d|\right),
+\end{equation}
+
+donde $(x_n,y_n)$ es la posición actual y $(x_d,y_d)$ el destino.

@@ -1,0 +1,70 @@
+\section{Arquitectura de los agentes}
+
+Los tres agentes implementados comparten el mismo ciclo de funcionamiento. En cada paso, perciben las casillas vecinas libres de obstáculos, seleccionan una acción y ejecutan como máximo una de ellas (moverse, recoger una unidad de comida o entregarla). La principal diferencia entre ellos reside en el mecanismo de decisión.
+
+\subsection{Baseline reactivo aleatorio}
+
+El agente explora el entorno de forma aleatoria y, cuando encuentra comida, la recoge y regresa al nido siguiendo el camino que lo acerca más a su destino. Si un obstáculo bloquea su avance, realiza un movimiento aleatorio para evitar quedar atrapado. Al no conservar información sobre la ubicación de los recursos, sirve como referencia para evaluar el rendimiento de la recolección sin intercambio ni memoria de información.
+
+\subsection{Reactivo con feromonas}
+
+El agente sigue una arquitectura reactiva basada en capas, siguiendo el enfoque de Brooks~\cite{brooks1991}. Las reglas se organizan por prioridad, de modo que la primera que se cumple determina la acción:
+
+\begin{enumerate}
+    \item Evitar obstáculos, descartando las casillas no transitables durante la percepción.
+    \item Si lleva comida, regresar al nido depositando feromona. Si se encuentra sobre una fuente, recoger una unidad.
+    \item Si detecta un rastro, avanzar con probabilidad $0{,}8$ hacia la casilla vecina con mayor concentración de feromona, siempre que esta no acerque al agente al nido.
+    \item Si ninguna de las condiciones anteriores se cumple, explorar aleatoriamente.
+\end{enumerate}
+
+Por otro lado, cabe destacar que, cuando un agente detecta un rastro de feromona, puede inferir que este conduce a una fuente de alimento, aunque no obtiene información sobre la dirección en la que se encuentra. Para evitar que siga el rastro en sentido contrario y termine regresando al nido, se establece una restricción que impide su desplazamiento hacia casillas más próximas a este.
+
+Sin embargo, esta regla presenta una limitación ya que cuando se agota el alimento de una fuente, los agentes que siguen el rastro pueden alcanzar su ubicación sin encontrar comida. En estas circunstancias, al tener restringida la posibilidad de retroceder siguiendo el propio rastro, tienden a permanecer desplazándose por las inmediaciones de la fuente agotada. Este comportamiento se mantiene hasta que la feromona se evapora o hasta que los movimientos aleatorios, que representan el 20\,\% de los desplazamientos cuando se detecta un rastro, permiten que los agentes abandonen dicha zona.
+
+\subsection{Híbrido BDI con Contract Net}
+
+Este agente combina tres capas de funcionamiento:
+
+\begin{itemize}
+    \item \textbf{Deliberativa:} mantiene las creencias (fuentes conocidas, fuente asignada y carga), establece deseos por prioridad (volver al nido, recolectar y explorar) y selecciona una intención, para la que calcula un camino mediante A*.
+
+    \item \textbf{Reactiva:} modifica el movimiento cuando otro agente ocupa la siguiente casilla del camino planificado.
+
+    \item \textbf{Social:} distribuye las tareas entre agentes mediante el protocolo Contract Net (Algoritmo~\ref{alg:cnp}).
+\end{itemize}
+
+\subsubsection{Agente híbrido}
+
+El agente emplea el algoritmo A* para calcular una ruta que evite los obstáculos estáticos del entorno. Sin embargo, este cálculo no contempla la posición de los demás agentes, ya que esta varía en cada paso de la simulación. En una arquitectura exclusivamente BDI, sería necesario supervisar continuamente la posición de los otros agentes y replanificar ante cada posible bloqueo, incluso cuando estos suelen ser transitorios y durar un único paso. Para evitar este coste computacional, se incorpora una capa reactiva que interviene únicamente cuando la siguiente casilla de la ruta está ocupada. En ese caso, el agente se desplaza a una casilla libre y, desde su nueva posición, calcula una ruta alternativa mediante A*.
+
+Una vez que el agente decide ir a una fuente, mantiene esa decisión hasta llegar, sin comprobar por el camino si todavía queda comida. La ventaja es que no pierde tiempo replanteándose el objetivo, y el inconveniente es que, si la fuente ha desaparecido, no lo descubre hasta que llega. En ese caso, el error le cuesta como máximo un viaje extra.
+
+\begin{algorithm}[ht]
+    \caption{Contract Net lanzado al descubrir una fuente $f$}
+    \label{alg:cnp}
+    \begin{algorithmic}[1]
+        \State \textbf{Manager} $m$ encuentra comida en $f$ sin tener tarea y se asigna $f$.
+        \If{$f$ está a más de 2 casillas de toda fuente conocida y $m$ no tiene un CFP abierto}
+            \State Envía \textsc{cfp}($f$) a los demás agentes.
+            \State $plazo \gets t+2$; $P \gets \emptyset$
+        \EndIf
+        \State \textbf{Contractor} $a$ recibe \textsc{cfp}($f$) y añade $f$ a sus creencias.
+        \If{$a$ no tiene tarea, carga ni oferta pendiente}
+            \State Envía \textsc{propose}($f$, $d(a,f)$) a $m$ y espera un máximo de 5 pasos.
+        \Else
+            \State Envía \textsc{refuse}($f$) a $m$.
+        \EndIf
+        \State \textbf{Manager} $m$, cuando $t \geq plazo$, ordena las propuestas $P$ por coste.
+        \State Envía \textsc{accept} a las 5 primeras y \textsc{reject} al resto.
+        \State \textbf{Contractor} aceptado adopta $f$ como intención y calcula el camino con A*.
+    \end{algorithmic}
+\end{algorithm}
+
+\subsubsection{Decisiones del protocolo}
+
+Cada agente libre responde al anuncio con su distancia a la fuente, de modo que el trabajo se asigna a los que están más cerca. Se aceptan como máximo cinco propuestas para que no acuda toda la colonia al mismo sitio. Así, cada fuente la atiende un equipo de seis agentes, el que la descubre y los cinco elegidos, y aunque las cuatro fuentes estén activas a la vez quedan al menos seis de los 30 agentes libres para seguir explorando.
+
+Esta forma de coordinarse tiene un coste en mensajes que se puede calcular de antemano. Con $n$ agentes, quien descubre una fuente envía $n-1$ anuncios y recibe $n-1$ respuestas. Después contesta a cada agente que haya hecho una propuesta para decirle si ha sido elegido, lo que añade entre 0 y $n-1$ mensajes más. En total, cada fuente descubierta cuesta entre $2(n-1)$ y $3(n-1)$ mensajes, es decir, entre 58 y 87 con 30 agentes.
+
+\subsubsection{Asimetrías entre agentes.} 
+El BDI tiene ventajas ajenas a los mensajes ya que recuerda la fuente en la que trabaja. A* conoce todos los obstáculos y, al explorar, ve la comida de las casillas contiguas, que los otros solo detectan al pisarla. Se tendrán en cuenta al interpretar los resultados.
