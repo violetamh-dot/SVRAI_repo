@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex main"] 1797801410.25339 "main.aux" "main.bbl" "main" 1797801413.35508 0
+["bibtex main"] 1797801410.25339 "main.aux" "main.bbl" "main" 1797802223.25375 0
   "./referencias.bib" 1797789030 4349 dc1b9d7a8f4c610111a032a937ebeeb8 ""
   "C:/Users/26vio/AppData/Local/Programs/MiKTeX/bibtex/bst/bibtex/plain.bst" 1291864736 20613 bd3fbfa9f64872b81ac57a0dd2ed855f ""
-  "main.aux" 1797801412 8479 3e156f69f4e6d8e60d2781141422a519 "pdflatex"
+  "main.aux" 1797802222 8479 3e156f69f4e6d8e60d2781141422a519 "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1797801410.50133 "c:/Users/26vio/OneDrive/Desktop/Master/SVRAI/trabajo/repository/03_report/main.tex" "main.pdf" "main" 1797801413.3557 0
+["pdflatex"] 1797802220.12463 "c:/Users/26vio/OneDrive/Desktop/Master/SVRAI/trabajo/repository/03_report/main.tex" "main.pdf" "main" 1797802223.25439 0
   "00_intro.tex" 1797801404 1396 b5d2f566517721d5f0b4f67112dcc3fd ""
   "01_teoria.tex" 1797801117 2356 291d14f705013504b1658904ce268f17 ""
   "02_simulacion.tex" 1797793701 4403 ad2c043d0d5af3928a5bee1ce9792733 ""
@@ -140,7 +140,7 @@
   "C:/Users/26vio/AppData/Local/Programs/MiKTeX/tex/latex/refcount/refcount.sty" 1576433952 9878 9e94e8fa600d95f9c7731bb21dfb67a4 ""
   "C:/Users/26vio/AppData/Local/Programs/MiKTeX/tex/latex/rerunfilecheck/rerunfilecheck.sty" 1751104012 9684 a33a14b82ce60d6e77cb9be689d79ee6 ""
   "C:/Users/26vio/AppData/Local/Programs/MiKTeX/tex/latex/url/url.sty" 1388490452 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
-  "c:/Users/26vio/OneDrive/Desktop/Master/SVRAI/trabajo/repository/03_report/main.tex" 1797801406 478 c8af59df25cbf5de790da8c49506b7eb ""
+  "c:/Users/26vio/OneDrive/Desktop/Master/SVRAI/trabajo/repository/03_report/main.tex" 1797802219 490 dd8b7367c39dec88df69bef85a7d530d ""
   "figures/02_simulacion/entorno.png" 1797792167 40832 d379149281f8a7e60f7301850f6f54d8 ""
   "figures/02_simulacion/feromona_paso1500.png" 1797792170 54437 82e182d2ff9c06cb6e13a43aab152598 ""
   "figures/02_simulacion/feromona_vs_tiempo.png" 1797792168 57572 ce8ff2b74ef79d34a23491ebb9b5389a ""
@@ -151,10 +151,10 @@
   "figures/05_resultados/exp3_comida_vs_paso_tipo_fallo.png" 1797799843 262512 17b41e4a963d2cadd78e6e1b628e1739 ""
   "figures/05_resultados/exp4_pasos_vs_agentes.png" 1797797951 97060 e816478adbb5640384cee0d50c458d41 ""
   "figures/05_resultados/exp4_pasos_vs_evaporacion.png" 1797797992 102232 f935b9e884fbf2c20d6efe90eec66888 ""
-  "main.aux" 1797801412 8479 3e156f69f4e6d8e60d2781141422a519 "pdflatex"
+  "main.aux" 1797802222 8479 3e156f69f4e6d8e60d2781141422a519 "pdflatex"
   "main.bbl" 1797801410 1713 235c606fce427b00c31511cc312f50f4 "bibtex main"
-  "main.out" 1797801412 3919 db2614462a51a680acfbec143737bfa7 "pdflatex"
-  "main.tex" 1797801406 478 c8af59df25cbf5de790da8c49506b7eb ""
+  "main.out" 1797802222 3919 db2614462a51a680acfbec143737bfa7 "pdflatex"
+  "main.tex" 1797802219 490 dd8b7367c39dec88df69bef85a7d530d ""
   "packages.tex" 1797795025 735 daabcf2c33b10d561a83a6f7885a9e52 ""
   "preambulo.tex" 1796795668 317 329102fd3deaf5637f787eaa17e5e205 ""
   (generated)
